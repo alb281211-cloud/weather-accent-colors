@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Accent Colors — Démo</title>
+  <link rel="stylesheet" href="colors.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      transition: background 0.8s ease;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .card:hover { background: var(--bg-elevated); }
+
+    .temp-main {
+      font-size: 5rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .feels { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1.25rem; }
+
+    .row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .pill {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin: 2rem 0 1rem;
+    }
+
+    .temp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 0.75rem;
+    }
+    .temp-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 0.5rem;
+      text-align: center;
+    }
+    .temp-item .value { font-size: 1.6rem; font-weight: 600; }
+    .temp-item .label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    button {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    button:hover, button.active {
+      background: var(--bg-elevated);
+      border-color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body class="sunny-day">
+  <div class="container">
+    <h1>Weather Accent Colors</h1>
+    <p class="subtitle">Aperçu live du système de couleurs contextuelles</p>
+
+    <div class="controls">
+      <button onclick="setBg('sunny-day')" class="active">Jour ensoleillé</button>
+      <button onclick="setBg('clear-night')">Nuit claire</button>
+      <button onclick="setBg('rainy')">Pluie</button>
+      <button onclick="setBg('stormy')">Orage</button>
+      <button onclick="setBg('sunset')">Coucher de soleil</button>
+    </div>
+
+    <!-- Carte principale -->
+    <div class="card">
+      <div class="temp-main temperature warm">24°</div>
+      <div class="feels">Ressenti 26° · Partiellement nuageux</div>
+      <div class="row">
+        <span class="pill sun">UV 6 · SPF recommandé</span>
+        <span class="pill" style="color: var(--rain)">Pluie 10%</span>
+        <span class="pill">Vent 12 km/h</span>
+      </div>
+    </div>
+
+    <div class="section-title">Échelle de température</div>
+    <div class="temp-grid">
+      <div class="temp-item"><div class="value temperature cold">3°</div><div class="label">Froid</div></div>
+      <div class="temp-item"><div class="value temperature cool">12°</div><div class="label">Frais</div></div>
+      <div class="temp-item"><div class="value temperature mild">19°</div><div class="label">Doux</div></div>
+      <div class="temp-item"><div class="value temperature warm">26°</div><div class="label">Chaud</div></div>
+      <div class="temp-item"><div class="value temperature hot">32°</div><div class="label">Très chaud</div></div>
+      <div class="temp-item"><div class="value temperature extreme">38°</div><div class="label">Extrême</div></div>
+    </div>
+
+    <div class="section-title">Autres accents</div>
+    <div class="card">
+      <div class="row">
+        <span class="pill" style="color: var(--rain)">Pluie</span>
+        <span class="pill" style="color: var(--storm)">Orage</span>
+        <span class="pill sun">Soleil / UV</span>
+        <span class="pill uv-high">UV élevé</span>
+        <span class="pill alert">Alerte</span>
+      </div>
+    </div>
+
+    <p style="margin-top: 2.5rem; color: var(--text-secondary); font-size: 0.85rem; text-align: center;">
+      Clique sur les boutons pour changer le background dynamiquement
+    </p>
+  </div>
+
+  <script>
+    function setBg(cls) {
+      document.body.className = cls;
+      document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
